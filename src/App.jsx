@@ -11,7 +11,6 @@ import CommentSection from "./CommentSection"; // ✅ Comment section import
 import AOS from "aos";
 import "aos/dist/aos.css";
 import "bootstrap/dist/css/bootstrap.min.css"; // bootstrap css import
-
 function App() {
   const [darkMode, setDarkMode] = useState(true); // ✅ Dark mode state
 
@@ -19,23 +18,24 @@ function App() {
     AOS.init({ duration: 1000 });
   }, []);
 
-  return (
-    <div className={darkMode ? "bg-dark text-light" : "bg-light text-dark"}>
-      <AppNavbar darkMode={darkMode} setDarkMode={setDarkMode} />
-
-      <Hero />
-      <About />
-      <Skills />
-      <Projects />
-      <Certifications />
-      <Contact />
-
-      {/* ✅ New Comment Section */}
-      <CommentSection />
-
-      <Footer />
-    </div>
+    return (
+    <>
+      <div className="App">
+        <div className={darkMode ? "bg-dark text-light" : "bg-light text-dark"}>
+          <AppNavbar darkMode={darkMode} setDarkMode={setDarkMode} />
+          <Hero />
+          <About />
+          <Skills />
+          <Projects />
+          <Certifications />
+          <Contact />
+          <CommentSection />
+          <Footer />
+        </div>
+      </div>
+    </>
   );
+
 }
 
 export default App;
