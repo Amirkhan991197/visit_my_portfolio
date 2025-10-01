@@ -1,27 +1,50 @@
+import { useState } from 'react';
+import { Modal, Button } from 'react-bootstrap';
+
 function Certifications() {
+  const [showModal, setShowModal] = useState(false);
+  const [selectedCert, setSelectedCert] = useState(null);
+
   const certifications = [
     {
       id: 1,
-      title: "javascript Certificate",
+      title: "JavaScript Certificate",
       provider: "Udemy",
-      image: "javascript-cert.jpg", 
-      link: "https://drive.google.com/file/d/1gcKdOyh2Om0p_7iWbnoq0zr6VvsOkWT9/view?usp=sharing"
+      image: "javascript-cert.jpg",
+      link: "https://drive.google.com/file/d/1gcKdOyh2Om0p_7iWbnoq0zr6VvsOkWT9/preview"
     },
     {
       id: 2,
       title: "Django Certificate",
       provider: "Udemy",
-      image: "django-cert.jpg", 
-      link: "https://drive.google.com/file/d/1QPIi43MYtUJkOqcEu-NhFp9lZF2Ahiiw/view?usp=drive_link"
+      image: "django-cert.jpg",
+      link: "https://drive.google.com/file/d/1QPIi43MYtUJkOqcEu-NhFp9lZF2Ahiiw/preview"
     },
     {
-      id: 2,
+      id: 3,
       title: "Python Certificate",
       provider: "WScubetech",
-      image: "python-cert.jpg", 
-      link: "https://drive.google.com/file/d/1LZqcr6podXPUD_aa9XTfQ4ph0f8KL9-i/view?usp=drive_link"
+      image: "python-cert.jpg",
+      link: "https://drive.google.com/file/d/1LZqcr6podXPUD_aa9XTfQ4ph0f8KL9-i/preview"
+    },
+    {
+      id: 4,
+      title: "Internship Certificate",
+      provider: "ELEVATE LABS",
+      image: "intern.jpg",
+      link: "https://drive.google.com/file/d/1fHoeMatfgg0EYZrTcsWroAZhnky4ThJH/preview"
     },
   ];
+
+  const handleShow = (cert) => {
+    setSelectedCert(cert);
+    setShowModal(true);
+  };
+
+  const handleClose = () => {
+    setShowModal(false);
+    setSelectedCert(null);
+  };
 
   return (
     <div
@@ -29,18 +52,14 @@ function Certifications() {
       className="container my-5"
       style={{ scrollMarginTop: "100px" }}
     >
-      <h1 className="text-center mb-4" >
-        My Certifications
-      </h1>
+      <h1 className="text-center mb-4">My Certifications</h1>
 
       <div className="row">
         {certifications.map((cert) => (
           <div key={cert.id} className="col-md-6 col-lg-4 mb-4">
             <div className="card h-100 shadow-lg bg-dark text-light border-0">
-
-              {/* ✅ ✅ Image path is constructed here: */}
               <img
-                src={`/certificates/${cert.image}`}  // <-- This is the image address
+                src={`/certificates/${cert.image}`}
                 className="card-img-top"
                 alt={cert.title}
                 style={{ height: "200px", objectFit: "cover" }}
@@ -49,22 +68,47 @@ function Certifications() {
               <div className="card-body d-flex flex-column">
                 <h5 className="card-title text-info">{cert.title}</h5>
                 <p className="card-text text-muted">{cert.provider}</p>
-                {cert.link && (
-                  <a
-                    href={cert.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-outline-info mt-auto"
-                  >
-                    View Certificate
-                  </a>
-                )}
+                <button
+                  onClick={() => handleShow(cert)}
+                  className="btn btn-outline-info mt-auto"
+                >
+                  View Certificate
+                </button>
               </div>
-
             </div>
           </div>
         ))}
       </div>
+
+      {/* Modal */}
+      {selectedCert && (
+        <Modal
+          show={showModal}
+          onHide={handleClose}
+          size="lg"
+          centered
+          backdrop="static"
+        >
+          <Modal.Header closeButton>
+            <Modal.Title>{selectedCert.title}</Modal.Title>
+          </Modal.Header>
+          <Modal.Body>
+            <iframe
+              src={selectedCert.link}
+              width="100%"
+              height="500px"
+              title={selectedCert.title}
+              allow="autoplay"
+              style={{ border: "none" }}
+            ></iframe>
+          </Modal.Body>
+          <Modal.Footer>
+            <Button variant="secondary" onClick={handleClose}>
+              Close
+            </Button>
+          </Modal.Footer>
+        </Modal>
+      )}
     </div>
   );
 }
