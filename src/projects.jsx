@@ -22,7 +22,7 @@ function Projects() {
       title: "Tic Tac Toe Game",
       description: "Classic Tic Tac Toe game implemented using HTML, CSS, and JavaScript.",
       image: "https://images-cdn.ubuy.co.in/6384dbcd36b86141032134b3-tic-tac-toe-game-board-classic-board.jpg",
-      link: "#",
+      link: "https://tic-tack-toe-project.netlify.app/",
     },
   ]);
 
