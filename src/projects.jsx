@@ -24,6 +24,15 @@ function Projects() {
       image: "https://images-cdn.ubuy.co.in/6384dbcd36b86141032134b3-tic-tac-toe-game-board-classic-board.jpg",
       link: "https://tic-tack-toe-project.netlify.app/",
     },
+    {
+      id: 4,
+      title: "Maze Runner — Maze Game",
+      description: "A responsive, browser-based maze game built with HTML, CSS and JavaScript.",
+      image: "/maze.jpg",
+      link: "https://maze-proj.netlify.app/"
+    },
+
+
   ]);
 
   return (
