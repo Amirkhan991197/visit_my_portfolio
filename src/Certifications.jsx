@@ -34,6 +34,13 @@ function Certifications() {
       image: "intern.jpg",
       link: "https://drive.google.com/file/d/1fHoeMatfgg0EYZrTcsWroAZhnky4ThJH/preview"
     },
+    {
+      id: 5,
+      title: "workshop Certificate",
+      provider: "Meander",
+      image: "workshop.jpeg",
+      link: "https://drive.google.com/file/d/13h8YYGIxUFyuMVrAWvH6YfOLjR_snWmQ/preview"
+    },
   ];
 
   const handleShow = (cert) => {
