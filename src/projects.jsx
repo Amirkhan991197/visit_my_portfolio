@@ -31,6 +31,13 @@ function Projects() {
       image: "/maze.jpg",
       link: "https://maze-proj.netlify.app/"
     },
+     {
+      id: 5,
+      title: "ILM Library website",
+      description: "A user-friendly, responsive website for ILM Library information, developed with HTML, CSS, and JavaScript, featuring an intuitive interface and easy navigation.",
+      image: "/ilm.jpg",
+      link: "https://visitilmlibrary.netlify.app/"
+    },
 
 
   ]);
