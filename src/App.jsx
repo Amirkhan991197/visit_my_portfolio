@@ -7,35 +7,34 @@ import About from "./components/About";
 import Footer from "./components/Footer";
 import Certifications from "./Certifications";
 import Contact from "./components/Contact";
-import CommentSection from "./CommentSection"; // ✅ Comment section import
+import CommentSection from "./CommentSection";
 import AOS from "aos";
 import "aos/dist/aos.css";
-import "bootstrap/dist/css/bootstrap.min.css"; // bootstrap css import
+import "bootstrap/dist/css/bootstrap.min.css";
+import "./App.css";
+
 function App() {
-  const [darkMode, setDarkMode] = useState(true); // ✅ Dark mode state
+  const [darkMode, setDarkMode] = useState(false);
 
   useEffect(() => {
-    AOS.init({ duration: 1000 });
+    AOS.init({ duration: 800, once: true, offset: 60 });
   }, []);
 
-    return (
-    <>
-      <div className="App">
-        <div className={darkMode ? "bg-dark text-light" : "bg-light text-dark"}>
-          <AppNavbar darkMode={darkMode} setDarkMode={setDarkMode} />
-          <Hero />
-          <About />
-          <Skills />
-          <Projects />
-          <Certifications />
-          <Contact />
-          <CommentSection />
-          <Footer />
-        </div>
+  return (
+    <div className="App" data-theme={darkMode ? "dark" : "light"}>
+      <div className="app-shell">
+        <AppNavbar darkMode={darkMode} setDarkMode={setDarkMode} />
+        <Hero />
+        <About />
+        <Skills />
+        <Projects />
+        <Certifications />
+        <Contact />
+        <CommentSection />
+        <Footer darkMode={darkMode} />
       </div>
-    </>
+    </div>
   );
-
 }
 
 export default App;

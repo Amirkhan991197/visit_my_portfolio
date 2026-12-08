@@ -2,63 +2,66 @@ import { FaLinkedin, FaGithub, FaEnvelope } from "react-icons/fa";
 
 function Contact() {
   return (
-    <div
+    <section
       id="contact"
-      className="container my-5 p-4 rounded"
-      style={{ backgroundColor: "#111", color: "white" }}
+      className="container my-4 my-md-5 section-anchor"
+      data-aos="fade-up"
     >
-      {/* Heading */}
-      <h2 className="text-center mb-4 fw-bold">Get in Touch</h2>
+      <div className="theme-surface p-3 p-sm-4 p-md-5 rounded-4">
+        <h2 className="section-heading">Get in Touch</h2>
 
-      <div className="row justify-content-center">
-        <div className="col-md-6">
-          <p className="text-center lead mb-4">
-            Feel free to reach out to me for{" "}
-            <span className="text-info fw-semibold">collaboration</span> or just a friendly chat!
-          </p>
+        <div className="row justify-content-center">
+          <div className="col-12 col-md-8 col-lg-6">
+            <p className="text-center lead theme-muted mb-4">
+              Feel free to reach out to me for{" "}
+              <span className="text-accent fw-semibold">collaboration</span> or just a friendly chat!
+            </p>
 
-          {/* Contact List */}
-          <ul className="list-unstyled fs-5">
-            {/* Email */}
-            <li className="d-flex align-items-center mb-3">
-              <FaEnvelope className="me-3 fs-3 text-info" />
-              <a
-                href="khanamir991197.com"
-                className="text-white text-decoration-none"
-              >
-                khanamir991197.com
-              </a>
-            </li>
+            <ul className="list-unstyled d-flex flex-column gap-3 mb-0">
+              <li>
+                <a
+                  href="mailto:khanamir991197@gmail.com"
+                  className="theme-card hover-card d-flex align-items-center p-3 rounded-3 text-decoration-none"
+                >
+                  <FaEnvelope className="me-3 fs-3 text-accent flex-shrink-0" />
+                  <span className="text-break fw-medium" style={{ color: "var(--text-primary)" }}>
+                    khanamir991197@gmail.com
+                  </span>
+                </a>
+              </li>
 
-            {/* LinkedIn */}
-            <li className="d-flex align-items-center mb-3">
-              <FaLinkedin className="me-3 fs-3 text-info" />
-              <a
-                href="https://www.linkedin.com/in/amirkhan9523/"
-                className="text-white text-decoration-none"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                linkedin.com/in/amirkhan9523
-              </a>
-            </li>
+              <li>
+                <a
+                  href="https://www.linkedin.com/in/amirkhan9523/"
+                  className="theme-card hover-card d-flex align-items-center p-3 rounded-3 text-decoration-none"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <FaLinkedin className="me-3 fs-3 text-accent flex-shrink-0" />
+                  <span className="text-break fw-medium" style={{ color: "var(--text-primary)" }}>
+                    linkedin.com/in/amirkhan9523
+                  </span>
+                </a>
+              </li>
 
-            {/* GitHub */}
-            <li className="d-flex align-items-center mb-3">
-              <FaGithub className="me-3 fs-3 text-info" />
-              <a
-                href="https://github.com/Amirkhan991197"
-                className="text-white text-decoration-none"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                github.com/Amirkhan991197
-              </a>
-            </li>
-          </ul>
+              <li>
+                <a
+                  href="https://github.com/Amirkhan991197"
+                  className="theme-card hover-card d-flex align-items-center p-3 rounded-3 text-decoration-none"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <FaGithub className="me-3 fs-3 text-accent flex-shrink-0" />
+                  <span className="text-break fw-medium" style={{ color: "var(--text-primary)" }}>
+                    github.com/Amirkhan991197
+                  </span>
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 
