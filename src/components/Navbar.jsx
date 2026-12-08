@@ -1,57 +1,98 @@
-import React from "react";
+import React, { useState } from "react";
 import { Navbar, Nav, Container, Button } from "react-bootstrap";
 import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa";
 import Scrollspy from "react-scrollspy";
 
 function AppNavbar({ darkMode, setDarkMode }) {
+  const [expanded, setExpanded] = useState(false);
+
   const toggleTheme = () => {
     setDarkMode(!darkMode);
   };
 
-  // ✅ Updated Nav Items
   const navItems = ["home", "about", "skills", "projects", "certifications", "contact"];
+
+  const closeMenu = () => setExpanded(false);
+
+  const handleNavClick = (e, id) => {
+    e.preventDefault();
+    const wasExpanded = expanded;
+    setExpanded(false);
+
+    const scrollToTarget = () => {
+      const target = document.getElementById(id);
+      if (!target) return;
+      const navbarEl = document.querySelector(".navbar");
+      const navbarHeight = navbarEl ? navbarEl.getBoundingClientRect().height : 70;
+      const targetTop = target.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({
+        top: Math.max(0, targetTop - navbarHeight - 16),
+        behavior: "smooth",
+      });
+    };
+
+    if (wasExpanded) {
+      setTimeout(scrollToTarget, 220);
+    } else {
+      scrollToTarget();
+    }
+  };
 
   return (
     <Navbar
       expand="lg"
       sticky="top"
+      expanded={expanded}
+      onToggle={(isExpanded) => setExpanded(isExpanded)}
+      variant={darkMode ? "dark" : "light"}
       style={{
         background: darkMode
-          ? "linear-gradient(90deg, #0d6efd, #0dcaf0)"
-          : "linear-gradient(90deg, #f8f9fa, #dee2e6)",
+          ? "rgba(17, 24, 39, 0.94)"
+          : "rgba(255, 255, 255, 0.96)",
+        backdropFilter: "blur(10px)",
+        borderBottom: "1px solid var(--border-subtle)",
       }}
-      className="shadow"
+      className="shadow-sm py-2"
     >
       <Container>
-        {/* Brand */}
         <Navbar.Brand
           href="#home"
-          className={darkMode ? "fw-bold text-light" : "fw-bold text-dark"}
-          style={{ fontSize: "1.5rem" }}
+          onClick={(e) => handleNavClick(e, "home")}
+          className="d-flex align-items-center gap-2 fw-bold"
+          style={{ fontSize: "1.35rem", letterSpacing: "0.2px", color: "var(--text-primary)" }}
         >
-          Amir Khan
+          <span
+            className="d-inline-flex align-items-center justify-content-center rounded-circle text-white fw-bold"
+            style={{
+              width: "34px",
+              height: "34px",
+              backgroundColor: "var(--accent)",
+              fontSize: "1rem",
+            }}
+          >
+            A
+          </span>
+          <span>Amir Khan</span>
         </Navbar.Brand>
 
-        {/* Toggle */}
-        <Navbar.Toggle aria-controls="basic-navbar-nav" className="border-0" />
+        <Navbar.Toggle aria-controls="basic-navbar-nav" className="border-0 shadow-none" />
 
         <Navbar.Collapse id="basic-navbar-nav">
-          {/* ✅ Updated Scrollspy Items */}
-          <Nav as="ul" className="mx-auto align-items-center">
+          <Nav as="ul" className="mx-auto my-2 my-lg-0">
             <Scrollspy
               items={navItems}
               currentClassName="active-nav"
               offset={-120}
               componentTag="div"
-              className="d-flex flex-row"
+              className="d-flex flex-column flex-lg-row align-items-start align-items-lg-center gap-1 gap-lg-2 w-100"
             >
               {navItems.map((item) => (
                 <Nav.Item as="li" key={item}>
                   <Nav.Link
                     href={`#${item}`}
-                    className={`mx-2 fw-semibold nav-link-custom ${
-                      darkMode ? "text-light" : "text-dark"
-                    }`}
+                    onClick={(e) => handleNavClick(e, item)}
+                    className="px-2 py-2 py-lg-1 fw-semibold nav-link-custom"
+                    style={{ color: "var(--text-primary)" }}
                   >
                     {item.charAt(0).toUpperCase() + item.slice(1)}
                   </Nav.Link>
@@ -60,47 +101,42 @@ function AppNavbar({ darkMode, setDarkMode }) {
             </Scrollspy>
           </Nav>
 
-          {/* Right Side Icons + Resume + Toggle */}
-          <div className="d-flex align-items-center">
-            <a
-              href="https://github.com/Amirkhan991197"
-              target="_blank"
-              rel="noreferrer"
-              className={darkMode ? "text-light mx-2 fs-5" : "text-dark mx-2 fs-5"}
-            >
-              <FaGithub />
-            </a>
-            <a
-              href="https://linkedin.com/in/amirkhan9523"
-              target="_blank"
-              rel="noreferrer"
-              className={darkMode ? "text-light mx-2 fs-5" : "text-dark mx-2 fs-5"}
-            >
-              <FaLinkedin />
-            </a>
-            <a
-              href="mailto:khanamir991197@gmail.com"
-              className={darkMode ? "text-light mx-2 fs-5" : "text-dark mx-2 fs-5"}
-            >
-              <FaEnvelope />
-            </a>
-
-            {/* Resume Button */}
-            <a href="/amirresume.pdf" download>
-              <Button
-                variant={darkMode ? "light" : "dark"}
-                size="sm"
-                className="ms-3 fw-bold"
+          <div className="d-flex flex-wrap align-items-center gap-2 mt-2 mt-lg-0 pb-2 pb-lg-0">
+            <div className="d-flex align-items-center gap-3 me-2">
+              <a
+                href="https://github.com/Amirkhan991197"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="GitHub"
+                className="fs-5 nav-icon-link"
               >
-                Download Resume
-              </Button>
+                <FaGithub />
+              </a>
+              <a
+                href="https://linkedin.com/in/amirkhan9523"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn"
+                className="fs-5 nav-icon-link"
+              >
+                <FaLinkedin />
+              </a>
+              <a
+                href="mailto:khanamir991197@gmail.com"
+                aria-label="Email"
+                className="fs-5 nav-icon-link"
+              >
+                <FaEnvelope />
+              </a>
+            </div>
+
+            <a href="/amirresume.pdf" download onClick={closeMenu} className="btn btn-accent btn-sm fw-semibold px-3">
+              Resume
             </a>
 
-            {/* 🌗 Light/Dark Toggle Button */}
             <Button
               variant={darkMode ? "outline-light" : "outline-dark"}
               size="sm"
-              className="ms-3"
               onClick={toggleTheme}
               title="Toggle Light/Dark Mode"
             >
@@ -110,35 +146,44 @@ function AppNavbar({ darkMode, setDarkMode }) {
         </Navbar.Collapse>
       </Container>
 
-      {/* Hover underline CSS */}
       <style>{`
         .nav-link-custom {
           position: relative;
           transition: color 0.3s ease;
         }
 
-        .nav-link-custom:hover {
-          color: ${darkMode ? "#fff" : "#000"} !important;
+        .nav-link-custom:hover,
+        .active-nav .nav-link-custom {
+          color: var(--accent) !important;
         }
 
         .nav-link-custom::after {
           content: '';
           position: absolute;
           left: 0;
-          bottom: -5px;
+          bottom: 0;
           width: 0%;
           height: 2px;
-          background: ${darkMode ? "#fff" : "#000"};
+          background: var(--accent);
           transition: width 0.3s ease;
         }
 
-        .nav-link-custom:hover::after {
+        .nav-link-custom:hover::after,
+        .active-nav .nav-link-custom::after {
           width: 100%;
         }
 
         .active-nav .nav-link-custom {
-          font-weight: bold;
-          text-decoration: underline;
+          font-weight: 700;
+        }
+
+        .nav-icon-link {
+          color: var(--text-primary);
+          transition: color 0.2s ease;
+        }
+
+        .nav-icon-link:hover {
+          color: var(--accent);
         }
       `}</style>
     </Navbar>

@@ -54,17 +54,17 @@ function Certifications() {
   };
 
   return (
-    <div
+    <section
       id="certifications"
-      className="container my-5"
-      style={{ scrollMarginTop: "100px" }}
+      className="container my-4 my-md-5 section-anchor"
+      data-aos="fade-up"
     >
-      <h1 className="text-center mb-4">My Certifications</h1>
+      <h2 className="section-heading">My Certifications</h2>
 
-      <div className="row">
+      <div className="row g-4">
         {certifications.map((cert) => (
-          <div key={cert.id} className="col-md-6 col-lg-4 mb-4">
-            <div className="card h-100 shadow-lg bg-dark text-light border-0">
+          <div key={cert.id} className="col-12 col-md-6 col-lg-4">
+            <div className="card h-100 theme-card rounded-4 overflow-hidden hover-card">
               <img
                 src={`/certificates/${cert.image}`}
                 className="card-img-top"
@@ -72,12 +72,12 @@ function Certifications() {
                 style={{ height: "200px", objectFit: "cover" }}
               />
 
-              <div className="card-body d-flex flex-column">
-                <h5 className="card-title text-info">{cert.title}</h5>
-                <p className="card-text text-muted">{cert.provider}</p>
+              <div className="card-body d-flex flex-column p-3 p-md-4">
+                <h5 className="card-title text-accent fw-semibold">{cert.title}</h5>
+                <p className="card-text theme-muted flex-grow-1">{cert.provider}</p>
                 <button
                   onClick={() => handleShow(cert)}
-                  className="btn btn-outline-info mt-auto"
+                  className="btn btn-outline-accent mt-3 fw-semibold"
                 >
                   View Certificate
                 </button>
@@ -103,10 +103,10 @@ function Certifications() {
             <iframe
               src={selectedCert.link}
               width="100%"
-              height="500px"
+              height="450px"
               title={selectedCert.title}
               allow="autoplay"
-              style={{ border: "none" }}
+              style={{ border: "none", maxHeight: "70vh" }}
             ></iframe>
           </Modal.Body>
           <Modal.Footer>
@@ -116,7 +116,7 @@ function Certifications() {
           </Modal.Footer>
         </Modal>
       )}
-    </div>
+    </section>
   );
 }
 
