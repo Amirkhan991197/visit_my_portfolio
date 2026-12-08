@@ -99,15 +99,13 @@ function Certifications() {
           <Modal.Header closeButton>
             <Modal.Title>{selectedCert.title}</Modal.Title>
           </Modal.Header>
-          <Modal.Body>
-            <iframe
-              src={selectedCert.link}
-              width="100%"
-              height="450px"
-              title={selectedCert.title}
-              allow="autoplay"
-              style={{ border: "none", maxHeight: "70vh" }}
-            ></iframe>
+          <Modal.Body className="text-center p-2 p-md-3">
+            <img
+              src={`/certificates/${selectedCert.image}`}
+              alt={selectedCert.title}
+              className="img-fluid rounded-3"
+              style={{ maxHeight: "75vh", width: "100%", objectFit: "contain" }}
+            />
           </Modal.Body>
           <Modal.Footer>
             <Button variant="secondary" onClick={handleClose}>

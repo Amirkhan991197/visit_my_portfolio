@@ -40,61 +40,70 @@ export default function CommentSection() {
 
   return (
     <section id="comments" className="container my-4 my-md-5 section-anchor" data-aos="fade-up">
-      <div className="comment-section">
+      <div className="theme-surface p-3 p-sm-4 p-md-5 rounded-4">
         <h2 className="section-heading mb-4">Leave a Comment</h2>
 
-        <form className="comment-form" onSubmit={handleSubmit}>
-          <input
-            type="text"
-            name="name"
-            value={form.name}
-            onChange={handleChange}
-            placeholder="Your Name"
-            className="comment-input"
-            required
-          />
-
-          <input
-            type="email"
-            name="email"
-            value={form.email}
-            onChange={handleChange}
-            placeholder="Your Email"
-            className="comment-input"
-            required
-          />
-
-          <textarea
-            name="message"
-            value={form.message}
-            onChange={handleChange}
-            placeholder="Write your message..."
-            className="comment-input"
-            rows="4"
-            required
-          />
-
-          <button type="submit" className="comment-btn">
-            Post Comment
-          </button>
-        </form>
-
-        <div className="comment-list">
-          {comments.length === 0 ? (
-            <p className="no-comments">No comments yet. Be the first to say hi!</p>
-          ) : (
-            comments.map((c, i) => (
-              <div key={i} className="comment-card">
-                <p className="comment-header">
-                  <strong>{c.name}</strong> <span className="theme-muted">({c.email})</span>
-                </p>
-                <p className="comment-text">{c.message}</p>
-                <span className="comment-date">
-                  {new Date(c.date).toLocaleString()}
-                </span>
+        <div className="row justify-content-center">
+          <div className="col-12 col-lg-8">
+            <form className="comment-form" onSubmit={handleSubmit}>
+              <div className="row g-3">
+                <div className="col-12 col-sm-6">
+                  <input
+                    type="text"
+                    name="name"
+                    value={form.name}
+                    onChange={handleChange}
+                    placeholder="Your Name"
+                    className="comment-input"
+                    required
+                  />
+                </div>
+                <div className="col-12 col-sm-6">
+                  <input
+                    type="email"
+                    name="email"
+                    value={form.email}
+                    onChange={handleChange}
+                    placeholder="Your Email"
+                    className="comment-input"
+                    required
+                  />
+                </div>
               </div>
-            ))
-          )}
+
+              <textarea
+                name="message"
+                value={form.message}
+                onChange={handleChange}
+                placeholder="Write your message..."
+                className="comment-input"
+                rows="4"
+                required
+              />
+
+              <button type="submit" className="comment-btn">
+                Post Comment
+              </button>
+            </form>
+
+            <div className="comment-list">
+              {comments.length === 0 ? (
+                <p className="no-comments">No comments yet. Be the first to say hi!</p>
+              ) : (
+                comments.map((c, i) => (
+                  <div key={i} className="comment-card">
+                    <p className="comment-header">
+                      <strong>{c.name}</strong> <span className="theme-muted small">({c.email})</span>
+                    </p>
+                    <p className="comment-text">{c.message}</p>
+                    <span className="comment-date">
+                      {new Date(c.date).toLocaleString()}
+                    </span>
+                  </div>
+                ))
+              )}
+            </div>
+          </div>
         </div>
       </div>
     </section>

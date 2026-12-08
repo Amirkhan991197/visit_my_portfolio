@@ -1,5 +1,29 @@
 import { FaLinkedin, FaGithub, FaEnvelope } from "react-icons/fa";
 
+const contactLinks = [
+  {
+    label: "Email",
+    value: "khanamir991197@gmail.com",
+    href: "mailto:khanamir991197@gmail.com",
+    icon: FaEnvelope,
+    external: false,
+  },
+  {
+    label: "LinkedIn",
+    value: "linkedin.com/in/amirkhan9523",
+    href: "https://www.linkedin.com/in/amirkhan9523/",
+    icon: FaLinkedin,
+    external: true,
+  },
+  {
+    label: "GitHub",
+    value: "github.com/Amirkhan991197",
+    href: "https://github.com/Amirkhan991197",
+    icon: FaGithub,
+    external: true,
+  },
+];
+
 function Contact() {
   return (
     <section
@@ -8,57 +32,43 @@ function Contact() {
       data-aos="fade-up"
     >
       <div className="theme-surface p-3 p-sm-4 p-md-5 rounded-4">
-        <h2 className="section-heading">Get in Touch</h2>
+        <h2 className="section-heading mb-3">Get in Touch</h2>
 
-        <div className="row justify-content-center">
-          <div className="col-12 col-md-8 col-lg-6">
-            <p className="text-center lead theme-muted mb-4">
-              Feel free to reach out to me for{" "}
-              <span className="text-accent fw-semibold">collaboration</span> or just a friendly chat!
-            </p>
+        <p className="text-center lead about-lead theme-muted mb-4">
+          Feel free to reach out to me for{" "}
+          <span className="text-accent fw-semibold">collaboration</span> or just a friendly chat!
+        </p>
 
-            <ul className="list-unstyled d-flex flex-column gap-3 mb-0">
-              <li>
+        <div className="row g-3">
+          {contactLinks.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div key={item.label} className="col-12 col-md-4">
                 <a
-                  href="mailto:khanamir991197@gmail.com"
-                  className="theme-card hover-card d-flex align-items-center p-3 rounded-3 text-decoration-none"
+                  href={item.href}
+                  target={item.external ? "_blank" : undefined}
+                  rel={item.external ? "noopener noreferrer" : undefined}
+                  className="theme-card hover-card d-flex align-items-center gap-3 p-3 rounded-3 text-decoration-none h-100"
                 >
-                  <FaEnvelope className="me-3 fs-3 text-accent flex-shrink-0" />
-                  <span className="text-break fw-medium" style={{ color: "var(--text-primary)" }}>
-                    khanamir991197@gmail.com
+                  <span
+                    className="badge-accent d-inline-flex align-items-center justify-content-center rounded-3 flex-shrink-0"
+                    style={{ width: "44px", height: "44px" }}
+                  >
+                    <Icon className="fs-5" />
                   </span>
+                  <div className="min-w-0 text-start">
+                    <div className="small theme-muted fw-semibold">{item.label}</div>
+                    <div
+                      className="text-break fw-medium small"
+                      style={{ color: "var(--text-primary)" }}
+                    >
+                      {item.value}
+                    </div>
+                  </div>
                 </a>
-              </li>
-
-              <li>
-                <a
-                  href="https://www.linkedin.com/in/amirkhan9523/"
-                  className="theme-card hover-card d-flex align-items-center p-3 rounded-3 text-decoration-none"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <FaLinkedin className="me-3 fs-3 text-accent flex-shrink-0" />
-                  <span className="text-break fw-medium" style={{ color: "var(--text-primary)" }}>
-                    linkedin.com/in/amirkhan9523
-                  </span>
-                </a>
-              </li>
-
-              <li>
-                <a
-                  href="https://github.com/Amirkhan991197"
-                  className="theme-card hover-card d-flex align-items-center p-3 rounded-3 text-decoration-none"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <FaGithub className="me-3 fs-3 text-accent flex-shrink-0" />
-                  <span className="text-break fw-medium" style={{ color: "var(--text-primary)" }}>
-                    github.com/Amirkhan991197
-                  </span>
-                </a>
-              </li>
-            </ul>
-          </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>
