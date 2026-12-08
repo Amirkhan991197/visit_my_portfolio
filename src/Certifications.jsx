@@ -67,9 +67,13 @@ function Certifications() {
             <div className="card h-100 theme-card rounded-4 overflow-hidden hover-card">
               <img
                 src={`/certificates/${cert.image}`}
-                className="card-img-top"
+                className="card-img-top p-2"
                 alt={cert.title}
-                style={{ height: "200px", objectFit: "cover" }}
+                style={{
+                  height: "220px",
+                  objectFit: "contain",
+                  backgroundColor: "var(--bg-input)",
+                }}
               />
 
               <div className="card-body d-flex flex-column p-3 p-md-4">
