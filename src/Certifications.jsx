@@ -16,7 +16,7 @@ function Certifications() {
     {
       id: 2,
       title: "Django Certificate",
-      provider: "Udemy",
+      provider: "NIELIT (National Institute of Electronics & Information Technology)",
       image: "django-cert.jpg",
       link: "https://drive.google.com/file/d/1QPIi43MYtUJkOqcEu-NhFp9lZF2Ahiiw/preview"
     },
