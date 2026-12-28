@@ -15,7 +15,8 @@ function Projects() {
       title: "ALNIKAH – Matrimonial App",
       description: "A Flutter-based matrimonial application designed to help users discover compatible life partners through a modern and user-friendly interface.",
       image: "/al-nikah.jpg",
-      link: "#"
+      link: "https://play.google.com/store/apps/details?id=com.alnikah.marriage&pcampaignid=web_share",
+      linkLabel: "View on Play Store"
     },
     {
       id: 3,
@@ -56,7 +57,7 @@ function Projects() {
                     rel="noopener noreferrer"
                     className="btn btn-outline-accent mt-3 fw-semibold"
                   >
-                    View Project
+                    {project.linkLabel || "View Project"}
                   </a>
                 ) : (
                   <button
